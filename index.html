@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Live Weather Dashboard</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Decorative Background Blobs -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <main class="weather-card">
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="logo-dot"></span>
+                <h1>SkyCast</h1>
+            </div>
+            <span class="badge">Live Forecast</span>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Search any city (e.g., Karachi, London)..." spellcheck="false">
+            <button id="searchBtn" title="Search">🔍</button>
+            <button id="locationBtn" title="Use Current Location">📍</button>
+        </div>
+
+        <!-- Error Banner -->
+        <p id="errorMsg" class="error hidden"></p>
+
+        <!-- Loading Spinner -->
+        <div id="loader" class="loader hidden"></div>
+
+        <!-- Welcome Doodle (Visible before searching) -->
+        <div id="welcomeState" class="welcome-state">
+            <svg class="weather-doodle" viewBox="0 0 200 160" fill="none" xmlns="http://w3.org">
+                <!-- Sun Rays & Core -->
+                <circle cx="115" cy="60" r="28" fill="#FFD166" />
+                <circle cx="115" cy="60" r="36" stroke="#FFD166" stroke-width="3" stroke-dasharray="6 8" opacity="0.7" />
+                <!-- Main Cloud -->
+                <path d="M55 118H135C148.807 118 160 106.807 160 93C160 79.882 149.898 69.124 137.043 68.081C132.57 49.68 115.986 36 96.2 36C73.002 36 54.2 54.802 54.2 78C54.2 78.79 54.222 79.575 54.265 80.354C42.912 82.893 34.4 93.027 34.4 105.15C34.4 112.247 43.623 118 55 118Z" fill="white" fill-opacity="0.92"/>
+                <!-- Decorative Doodle Sparkles -->
+                <path d="M35 45L38 52L45 55L38 58L35 65L32 58L25 55L32 52L35 45Z" fill="#FFD166"/>
+                <circle cx="168" cy="42" r="4" fill="#A0C4FF"/>
+                <circle cx="176" cy="56" r="2.5" fill="#FFD166"/>
+            </svg>
+            <h2>Explore Global Weather</h2>
+            <p>Type a city name above or tap the location pin to view real-time conditions.</p>
+        </div>
+
+        <!-- Live Weather Display -->
+        <div id="weatherDisplay" class="weather-info hidden">
+            <div class="main-weather">
+                <img id="weatherIcon" src="" alt="Weather Icon">
+                <div>
+                    <h2 id="temp">--°C</h2>
+                    <p id="description">Condition</p>
+                </div>
+            </div>
+
+            <h3 id="cityName">City, Country</h3>
+            <p id="dateText" class="date-text">--</p>
+
+            <div class="details-grid">
+                <div class="detail-box">
+                    <span class="label">🌡️ Feels Like</span>
+                    <span id="feelsLike" class="value">--°C</span>
+                </div>
+                <div class="detail-box">
+                    <span class="label">💧 Humidity</span>
+                    <span id="humidity" class="value">--%</span>
+                </div>
+                <div class="detail-box">
+                    <span class="label">💨 Wind</span>
+                    <span id="windSpeed" class="value">-- km/h</span>
+                </div>
+                <div class="detail-box">
+                    <span class="label">👁️ Visibility</span>
+                    <span id="visibility" class="value">-- km</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
